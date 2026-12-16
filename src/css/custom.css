@@ -974,6 +974,15 @@ body:has(.diff-viewer) .container {
   padding-top: 16px;
 }
 
+/* 하위 그룹 라벨 (skin > front·mobile > 스킨명) */
+.src-subgroup { padding-left: 12px; }
+.src-subgroup__label {
+  padding: 8px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
 /* 파일 항목 */
 .src-item {
   display: flex;

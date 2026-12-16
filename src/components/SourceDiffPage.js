@@ -265,13 +265,40 @@ function DiffLegend() {
 function FileListSidebar({ totalCount, files }) {
   const [collapsed, setCollapsed] = useState(false);
 
+  // data/skin/{device}/{skin}/... 은 skin > device > skin 3단계로 묶는다
   const groups = {};
   files.forEach(f => {
     const parts = f.path.split('/');
-    const group = parts.length > 1 ? parts[0] : '기타';
-    if (!groups[group]) groups[group] = [];
-    groups[group].push(f);
+    const skinMatch = parts.length > 4 && parts[0] === 'data' && parts[1] === 'skin';
+    const group = skinMatch ? 'skin' : (parts.length > 1 ? parts[0] : '기타');
+    if (!groups[group]) groups[group] = { count: 0, files: [], devices: {} };
+    const g = groups[group];
+    g.count++;
+    if (skinMatch) {
+      const device = parts[2];
+      const skin = parts[3];
+      if (!g.devices[device]) g.devices[device] = {};
+      if (!g.devices[device][skin]) g.devices[device][skin] = [];
+      g.devices[device][skin].push({ ...f, dir: parts.slice(4, -1).join('/') + (parts.length > 5 ? '/' : '') });
+    } else {
+      g.files.push({ ...f, dir: parts.slice(1, -1).join('/') + (parts.length > 2 ? '/' : '') });
+    }
   });
+
+  const renderItem = f => {
+    const name = f.path.split('/').pop();
+    return (
+      <a key={f.anchorId} className="src-item" href={`#${f.anchorId}`}>
+        <span className="src-item__body">
+          <span className="src-item__name">{name}</span>
+          {f.dir && <span className="src-item__path">{f.dir}</span>}
+        </span>
+      </a>
+    );
+  };
+  const countLabel = n => (
+    <span style={{ fontWeight: 400, fontSize: 11, color: 'var(--gray-400)' }}>({n})</span>
+  );
 
   return (
     <section
@@ -299,27 +326,27 @@ function FileListSidebar({ totalCount, files }) {
       </div>
       {!collapsed && (
         <div className="block__body">
-          {Object.entries(groups).map(([group, groupFiles]) => (
+          {Object.entries(groups).map(([group, g]) => (
             <div key={group}>
               <div className="src-group">
-                {group}{' '}
-                <span style={{ fontWeight: 400, fontSize: 11, color: 'var(--gray-400)' }}>
-                  ({groupFiles.length})
-                </span>
+                {group}{' '}{countLabel(g.count)}
               </div>
-              {groupFiles.map(f => {
-                const parts = f.path.split('/');
-                const name  = parts[parts.length - 1];
-                const dir   = parts.slice(1, -1).join('/') + (parts.length > 2 ? '/' : '');
-                return (
-                  <a key={f.anchorId} className="src-item" href={`#${f.anchorId}`}>
-                    <span className="src-item__body">
-                      <span className="src-item__name">{name}</span>
-                      {dir && <span className="src-item__path">{dir}</span>}
-                    </span>
-                  </a>
-                );
-              })}
+              {g.files.map(renderItem)}
+              {Object.entries(g.devices).map(([device, skins]) => (
+                <div key={device} className="src-subgroup">
+                  <div className="src-subgroup__label">
+                    {device}{' '}{countLabel(Object.values(skins).reduce((n, l) => n + l.length, 0))}
+                  </div>
+                  {Object.entries(skins).map(([skin, skinFiles]) => (
+                    <div key={skin} className="src-subgroup src-subgroup--skin">
+                      <div className="src-subgroup__label">
+                        {skin}{' '}{countLabel(skinFiles.length)}
+                      </div>
+                      {skinFiles.map(renderItem)}
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           ))}
         </div>
