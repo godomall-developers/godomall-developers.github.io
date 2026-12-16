@@ -1,0 +1,1284 @@
+/* ============================================================
+   NCUA 변수 폴백 — CDN 실제값 기준 (main.min.css 로드 실패 시 사용)
+   주의: 이 값들은 CDN CSS 보다 나중에 로드되므로 CDN 값을 그대로 씀
+   ============================================================ */
+:root {
+  /* NCUA 실제 gray scale (Tailwind 아님, NHN Commerce 자체 값) */
+  --gray-50: #f6f7f9;
+  --gray-100: #eaecf0;
+  --gray-200: #d3d4d8;
+  --gray-300: #a4a5a8;
+  --gray-400: #757678;
+  --gray-500: #464748;
+  --gray-600: #2f2f30;
+  --gray-700: #171818;   /* 거의 검정 — 본문/헤딩 색 */
+  --base-white: #fff;
+  --shadow-xs: 0px 1px 2px 0px #1018280d;
+  --shadow-sm: 0px 1px 3px 0px #1018281a, 0px 1px 2px 0px #1018280f;
+  --shadow-md: 0px 4px 8px -2px #1018281a, 0px 2px 4px -2px #1018280f;
+  --pink-100: #fce7f6;
+  --pink-600: #c11574;
+  --violet-100: #ece9fe;
+  --violet-600: #5720b7;
+  --font-families-commerce-sans: "CommerceSans", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+
+  /* Docusaurus 변수 → 실제 NCUA 값으로 매핑 */
+  --ifm-color-primary: #171818;
+  --ifm-color-primary-dark: #0d0e0e;
+  --ifm-color-primary-darker: #080808;
+  --ifm-color-primary-darkest: #000;
+  --ifm-color-primary-light: #2f2f30;
+  --ifm-color-primary-lighter: #464748;
+  --ifm-color-primary-lightest: #757678;
+
+  --ifm-font-family-base: var(--font-families-commerce-sans);
+  --ifm-font-color-base: #171818;   /* gray-700 */
+  --ifm-heading-color: #171818;     /* gray-700 */
+  --ifm-background-color: var(--gray-50);
+  --ifm-font-size-base: 14px;
+  --ifm-line-height-base: 1.6;
+  --ifm-navbar-height: 60px;
+  --ifm-navbar-background-color: var(--base-white);
+  --ifm-navbar-shadow: 0 1px 0 var(--gray-100);
+  --ifm-link-color: #171818;        /* NCUA: a { color: inherit } → gray-700 */
+  --ifm-link-hover-color: #171818;
+  --ifm-link-text-decoration: none;
+  --ifm-code-font-size: 95%;
+  --ifm-footer-background-color: var(--gray-50);
+  --ifm-footer-color: var(--gray-400);
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+/* body 텍스트 색상 명시 */
+body {
+  line-height : 1.6;
+  color: var(--gray-700, #171818);
+  font-family: var(--font-families-commerce-sans, CommerceSans, 'Noto Sans KR', sans-serif);
+}
+
+/* ============================================================
+   Navbar — NCUA dc-navbar 스타일 적용
+   ============================================================ */
+.navbar {
+  border-bottom: 1px solid var(--gray-100);
+  box-shadow: var(--shadow-xs);
+  padding: 0 24px;
+  justify-content: flex-start;  /* 전체 navbar 내용 왼쪽 정렬 */
+}
+
+.navbar__inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0;                     /* 오른쪽 auto 제거 → 왼쪽 붙임 */
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* 브랜드 타이틀 */
+.navbar__brand {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gray-700, #171818);
+  margin-right: 0;
+  padding: 0;
+}
+
+.navbar__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--gray-700, #171818);
+  letter-spacing: normal;
+}
+
+/* 네비 링크 */
+.navbar__link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-600, #2f2f30);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.navbar__link:hover {
+  background: var(--gray-50, #f6f7f9);
+  color: var(--gray-700, #171818);
+}
+
+.navbar__link--active {
+  color: var(--gray-700, #171818);
+  background: transparent;
+}
+
+/* 드롭다운 */
+.dropdown__menu {
+  border: 1px solid var(--gray-100, #eaecf0);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  min-width: 160px;
+}
+
+.dropdown__link {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-600, #2f2f30);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.dropdown__link:hover {
+  background: var(--gray-50, #f6f7f9);
+  color: var(--gray-700, #171818);
+}
+
+.dropdown__link--active {
+  color: var(--gray-700, #171818);
+  font-weight: 700;
+}
+
+/* ============================================================
+   Body / Layout
+   ============================================================ */
+html {
+  background: var(--gray-50);
+}
+
+/* ============================================================
+   Sidebar — NCUA 톤에 맞게 경량화
+   ============================================================ */
+.menu {
+  background: var(--base-white);
+  border-right: 1px solid var(--gray-100);
+  font-size: 13px;
+}
+
+.menu__link {
+  font-size: 13px;
+  font-weight: 400;
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: var(--gray-600);
+}
+
+.menu__link:hover {
+  background: var(--gray-50);
+  color: var(--gray-700);
+}
+
+.menu__link--active {
+  font-weight: 600;
+  color: var(--gray-700);
+  background: var(--gray-100);
+}
+
+.menu__list-item-collapsible .menu__link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   Doc / Markdown 본문
+   ============================================================ */
+.markdown h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--gray-700);
+  margin-bottom: 1.5rem;
+}
+
+.markdown h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--gray-700);
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.markdown h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.markdown table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.markdown table th {
+  background: var(--gray-50);
+  font-weight: 600;
+  color: var(--gray-700);
+  text-align: left;
+}
+
+.markdown table td,
+.markdown table th {
+  border: 1px solid var(--gray-100);
+  padding: 8px 12px;
+}
+
+.markdown code {
+  border: 1px solid var(--gray-200);
+  background: var(--gray-50);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 0.85em;
+  color: var(--gray-700);
+}
+
+/* ============================================================
+   Footer — NCUA dc-footer 스타일
+   ============================================================ */
+.footer {
+  background: var(--gray-50);
+  border-top: 1px solid var(--gray-100);
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.footer .container {
+  margin: 0 auto;
+}
+
+.footer__copyright {
+  font-size: 12px;
+  color: var(--gray-400);
+}
+
+/* ============================================================
+   Home 페이지 — NCUA dc-home / dc-hero / dc-card-grid
+   ============================================================ */
+.dc-home {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 64px 32px 80px;
+  flex: 1;
+}
+
+.dc-hero {
+  margin-bottom: 40px;
+}
+
+.dc-home .dc-hero__eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-400, #757678);
+  margin-bottom: 8px;
+}
+
+.dc-home .dc-hero__title {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+  color: var(--gray-700, #171818);
+  margin-bottom: 12px;
+}
+
+.dc-home .dc-hero__desc {
+  font-size: 15px;
+  color: var(--gray-500, #464748);  /* home.html 기준 gray-500 */
+  line-height: 1.7;
+  max-width: 540px;
+}
+
+.dc-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.dc-entry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;   /* Docusaurus CSS 간섭 차단 — CTA 왼쪽 정렬 보장 */
+  gap: 12px;
+  padding: 28px;
+  height: 100%;
+  background: var(--base-white, #fff);
+  border: 1px solid var(--gray-100, #eaecf0);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+  text-decoration: none;
+  color: inherit;
+}
+
+.dc-entry-card:hover {
+  border-color: var(--gray-200, #d3d4d8);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dc-entry-card .dc-entry-card__title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--gray-700, #171818);
+}
+
+/* home.html 기준: margin-top/align-self/text-decoration 만
+   display·height·padding·gap 은 CDN ncua-btn--sm 이 제공해야 하나
+   Docusaurus 번들에 밀려 무효 → 여기서 명시 고정 */
+.dc-entry-card .dc-entry-card__cta {
+  margin-top: auto;
+  align-self: flex-start;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  height: var(--button-height-sm, 36px);
+  gap: 8px;
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .dc-card-grid { grid-template-columns: 1fr; }
+  .dc-home { padding: 40px 20px 64px; }
+  .dc-hero__title { font-size: 26px; }
+}
+
+/* ============================================================
+   Release Notes Timeline — 월별 아코디언 타임라인
+   ============================================================ */
+
+/* NCUA PageTitle 오버라이드 (커스텀 페이지용) */
+.ncua-page-title {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 40px;
+  border-bottom: 1px solid var(--gray-100);
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.ncua-page-title__page-header,
+.ncua-page-title__header,
+.ncua-page-title__container {
+  padding: 0 !important;
+  max-width: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 타임라인 래퍼 */
+.dc-timeline-wrap {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 40px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 월별 그룹 — details 아코디언 */
+details.dc-month-group {
+  background: var(--base-white);
+  border: 1px solid var(--gray-100);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+details.dc-month-group > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid transparent;
+  gap: 8px;
+  transition: background .1s;
+}
+
+details.dc-month-group > summary::-webkit-details-marker { display: none; }
+
+details.dc-month-group[open] > summary {
+  border-bottom-color: var(--gray-100);
+}
+
+.dc-month-group__label {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gray-700);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dc-month-group__count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-400);
+}
+
+.dc-month-group__caret {
+  width: 24px;
+  height: 24px;
+  color: var(--gray-300);
+  transition: transform .15s;
+  flex-shrink: 0;
+}
+
+details.dc-month-group[open] .dc-month-group__caret {
+  transform: rotate(180deg);
+}
+
+/* 날짜 행 */
+.dc-date-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0 24px;
+  padding: 16px 24px;
+  position: relative;
+}
+
+.dc-date-row + .dc-date-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.dc-date-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-500);
+  letter-spacing: .02em;
+  padding-top: 7px;
+  white-space: nowrap;
+}
+
+/* 날짜 카드 */
+.dc-date-card {
+  background: var(--base-white);
+  border: 1px solid var(--gray-100);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dc-date-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+  gap: 12px;
+}
+
+.dc-date-card__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-700);
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+/* 전체 보기 버튼 */
+.dc-btn-all {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+  background: var(--base-white);
+  border: 1px solid var(--gray-200);
+  border-radius: 7px;
+  transition: border-color .15s, color .15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.dc-btn-all:hover {
+  border-color: var(--gray-300);
+  color: var(--gray-700);
+  text-decoration: none;
+}
+
+/* 카테고리 그룹 */
+.dc-patch-group + .dc-patch-group {
+  border-top: 1px solid var(--gray-100);
+}
+
+.dc-patch-group__label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray-400);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  padding: 6px 20px;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+/* 패치 항목 리스트 */
+.dc-patch-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--base-white);
+}
+
+.dc-patch-item {
+  background: var(--base-white);
+}
+
+.dc-patch-item + .dc-patch-item {
+  border-top: 1px solid var(--gray-100);
+}
+
+.dc-patch-item__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 20px;
+}
+
+/* 아이콘 기본 — 보안 (Pink) */
+.dc-patch-item__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  background: var(--pink-100);
+  color: var(--pink-600);
+  margin-top: 1px;
+}
+
+.dc-patch-item__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 아이콘 변형 — 기능/수정 (Violet) */
+.dc-patch-item--feature .dc-patch-item__icon {
+  background: var(--violet-100);
+  color: var(--violet-600);
+}
+
+/* 항목 본문 래퍼 — 설명이 있을 때 column 방향으로 쌓임 */
+.dc-patch-item__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dc-patch-item__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-700);
+  line-height: 1.571;
+}
+
+/* 항목 행 — diff 링크 있을 때 전체 행이 클릭 가능 */
+.dc-patch-item__link {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.dc-patch-item__link:hover {
+  background: var(--gray-50);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 외부 링크 아이콘 */
+.dc-patch-item__ext {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  color: var(--gray-400);
+  margin-top: 2px;
+}
+
+.dc-patch-item__ext svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* 항목 설명 — 앞에 ㆍ 블릿 */
+.dc-patch-item__desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+
+.dc-patch-item__desc::before {
+  content: 'ㆍ ';
+}
+
+.dc-patch-item__name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* 패치 유형 태그 — 항목명 옆 */
+.dc-patch-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.dc-patch-tag--admin {
+  background: var(--blue-50);
+  border-color: var(--blue-200);
+  color: var(--blue-600);
+}
+
+.dc-patch-tag--skin {
+  background: var(--orange-50);
+  border-color: var(--orange-200);
+  color: var(--orange-600);
+}
+
+/* 모아보기 필터 — 페이지 타이틀 아래 */
+.dc-patch-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dc-patch-filter__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-500);
+  margin-right: 4px;
+}
+
+.dc-patch-filter__chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 999px;
+  background: var(--base-white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+
+.dc-patch-filter__chip:hover {
+  border-color: var(--gray-300);
+  color: var(--gray-700);
+}
+
+.dc-patch-filter__chip.is-active {
+  border-color: var(--gray-700);
+  color: var(--gray-700);
+  font-weight: 700;
+}
+
+.dc-filter-empty {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--gray-400);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .ncua-page-title { padding-left: 20px; padding-right: 20px; }
+  .dc-timeline-wrap { padding-left: 20px; padding-right: 20px; padding-bottom: 48px; }
+  .dc-date-row { grid-template-columns: 1fr; gap: 8px; padding: 16px 20px; }
+  details.dc-month-group > summary { padding: 12px 20px; }
+}
+
+/* ============================================================
+   diff2html 스타일 오버라이드
+   ============================================================ */
+.diff-viewer {
+  margin: 1.5rem 0;
+  font-size: 11px;
+  overflow-x: auto;
+}
+
+.diff-viewer .d2h-wrapper {
+  border: 1px solid var(--gray-100);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.diff-viewer .d2h-file-header {
+  font-family: CommerceSans, 'Noto Sans KR', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.diff-viewer .d2h-code-line-ctn {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: pre;
+  word-break: keep-all;
+}
+
+.diff-viewer .d2h-code-side-linenumber {
+  font-size: 10px;
+  padding: 0 4px;
+  width: 30px;
+  min-width: 30px;
+  line-height: 1.35;
+}
+
+.diff-viewer .d2h-code-side-line {
+  padding: 0 4px;
+  line-height: 1.35;
+}
+
+.diff-viewer .d2h-diff-table td {
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 0;
+  border-bottom: 0;
+}
+
+.diff-viewer .d2h-info,
+.diff-viewer .d2h-emptyplaceholder {
+  padding: 2px 4px;
+  line-height: 1.35;
+}
+
+.diff-viewer .d2h-file-diff,
+.diff-viewer .d2h-files-diff,
+.diff-viewer .d2h-file-side-diff {
+  line-height: 1.35;
+}
+
+.diff-viewer .d2h-file-side-diff {
+  width: 50%;
+  overflow-x: auto;
+}
+
+/* diff가 있는 문서 페이지 — 전폭 사용 */
+.markdown:has(.diff-viewer) {
+  max-width: 100%;
+}
+
+[class*="docItemCol"] {
+  max-width: 100% !important;
+}
+
+[class*="docMainContainer"] {
+  padding: 0;
+}
+
+[class*="docItemContainer"] {
+  padding: 0 0.5rem;
+}
+
+body:has(.diff-viewer) .container {
+  max-width: 100% !important;
+}
+
+@layer docusaurus.theme-classic {
+  body:has(.diff-viewer) .row > [class*="col--3"] {
+    display: none !important;
+  }
+  body:has(.diff-viewer) .row > [class*="docItemCol"] {
+    flex: 1 0 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+.diff-viewer .d2h-file-diff {
+  overflow: visible;
+}
+
+.diff-viewer .d2h-file-side-diff {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.diff-viewer .d2h-file-side-diff::-webkit-scrollbar { height: 6px; width: 6px; }
+.diff-viewer .d2h-file-side-diff::-webkit-scrollbar-thumb { background: rgba(0,0,0,.25); border-radius: 3px; }
+.diff-viewer .d2h-file-side-diff::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,.45); }
+.diff-viewer .d2h-file-side-diff::-webkit-scrollbar-track { background: transparent; }
+
+/* ============================================================
+   소스 diff 페이지 — 와이어프레임(diff-all-2026-06-01.html) 기준
+   ============================================================ */
+
+/* ── 페이지 타이틀 너비 (Data tier 1576px) ── */
+.sdv-page-title { max-width: 1576px !important; }
+.sdv-page-title .page-title__sub {
+  font-size: 13px;
+  color: var(--gray-400);
+  margin-top: 4px;
+  display: block;
+}
+
+/* ── 페이지 콘텐츠 ── */
+.sdv-page-content {
+  max-width: 1576px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 40px 48px;
+}
+
+/* ── 2-컬럼 split ── */
+.dc-split {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ── block 공통 ── */
+.block {
+  display: flex;
+  flex-direction: column;
+  background: var(--base-white);
+  border: 1px solid var(--gray-100);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.block__header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  max-height: 48px;
+  border-bottom: 1px solid var(--gray-100);
+}
+.block__title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--gray-700);
+}
+.block__summary {
+  font-size: 13px;
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+.block__summary b { color: var(--gray-700); font-weight: 700; }
+.block__body { flex: 1; min-height: 0; }
+
+/* ── 좌측: 파일 목록 ── */
+.block--source-list {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 16px);
+  width: 370px;
+  transition: width 0.2s ease;
+  overflow: hidden;
+}
+.block--source-list .block__body {
+  padding: 12px 16px;
+  overflow-y: auto;
+  max-height: calc(100vh - var(--ifm-navbar-height) - 220px);
+}
+
+/* 접힌 상태 */
+.block--source-list--collapsed {
+  width: 48px;
+}
+.block--source-list--collapsed .block__header {
+  padding: 10px 0;
+  justify-content: center;
+}
+
+/* 헤더 우측: 총 N개 + 토글버튼 묶음 */
+.src-list-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 토글 버튼 */
+.src-list-toggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--gray-500);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.src-list-toggle:hover {
+  background: var(--gray-50);
+  color: var(--gray-700);
+}
+.src-list-toggle__icon {
+  transition: transform 0.2s ease;
+}
+.src-list-toggle__icon--open {
+  transform: rotate(180deg);
+}
+
+/* 그룹 라벨 */
+.src-group {
+  padding: 8px 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-700);
+}
+.src-group:not(:first-child) {
+  border-top: 1px solid var(--gray-100);
+  margin-top: 12px;
+  padding-top: 16px;
+}
+
+/* 파일 항목 */
+.src-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 8px 8px 16px;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--gray-600);
+  text-decoration: none;
+}
+.src-item:hover { background: var(--gray-50); text-decoration: none; }
+.src-item__body { flex: 1; min-width: 0; }
+.src-item__name {
+  font-size: 13px;
+  color: var(--gray-700);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.src-item__path {
+  font-size: 11px;
+  color: var(--gray-400);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* ── 우측: diff view ── */
+.block--diff .block__body { padding: 0; }
+
+/* legend */
+.pw-diff-legend {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--gray-500);
+}
+.pw-diff-legend__item { display: inline-flex; align-items: center; gap: 6px; }
+.pw-diff-legend__swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid;
+}
+.pw-diff-legend__swatch--added   { background: var(--green-50,   #f0fdf4); border-color: var(--green-200,   #bbf7d0); }
+.pw-diff-legend__swatch--removed { background: var(--primary-red-50, #fff1f2); border-color: var(--primary-red-200, #fecdd3); }
+
+/* 스크롤 영역 */
+.diff-scroll {
+  position: relative;
+  overflow: auto;
+  max-height: calc(100vh - var(--ifm-navbar-height) - 250px);
+  scroll-behavior: smooth;
+}
+
+/* 패치 그룹 바 (diff 우측) */
+.diff-group-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: transparent;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray-700);
+}
+.diff-group-bar::before {
+  content: '*';
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-red-500, #ef4444);
+  line-height: 1;
+}
+
+/* 파일별 섹션 */
+.diff-file { border-bottom: 1px solid var(--gray-100); }
+.diff-file:last-child { border-bottom: none; }
+
+.diff-file__bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-100);
+}
+.diff-file__name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gray-700);
+  word-break: break-all;
+  flex: 1;
+}
+.diff-file__lines {
+  font-size: 12px;
+  color: var(--gray-400);
+  white-space: nowrap;
+  display: flex;
+  gap: 6px;
+}
+.stat-add { color: var(--green-600, #16a34a); font-weight: 600; }
+.stat-del { color: var(--primary-red-600, #dc2626); font-weight: 600; }
+
+/* ── split pane ── */
+.pw-diff-view {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--gray-100);
+  margin: 12px;
+  border: 1px solid var(--gray-100);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.pw-diff-pane {
+  background: #282C34;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pw-diff-pane__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #21252B;
+  border-bottom: 1px solid #181A1F;
+  flex-wrap: wrap;
+}
+.pw-diff-pane__label {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.pw-diff-pane__label--old { background: rgba(224,108,117,.2); color: #E06C75; }
+.pw-diff-pane__label--new { background: rgba(152,195,121,.2); color: #98C379; }
+.pw-diff-pane__path {
+  font-size: 12px;
+  color: #9DA5B4;
+  font-family: 'D2Coding','Consolas','Monaco','Courier New',monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pw-diff-pane__copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid #3B4048;
+  border-radius: 4px;
+  background: transparent;
+  color: #9DA5B4;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.pw-diff-pane__copy:hover {
+  color: #D7DAE0;
+  border-color: #5C6370;
+  background: #2C313A;
+}
+.pw-diff-pane__copy--copied {
+  color: #98C379;
+  border-color: rgba(152,195,121,.5);
+}
+.pw-diff-pane__code {
+  margin: 0;
+  background: #282C34;
+  overflow-x: auto;
+}
+
+/* ── code table ── */
+.hljs-ln {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'D2Coding','Consolas','Monaco','Courier New',monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Docusaurus/Infima 글로벌 테이블 스타일(tr border, td border/padding 등) 리셋
+   와이어프레임 HTML은 * { margin:0; padding:0 } 리셋이 있어 문제없지만
+   Docusaurus에는 없으므로 명시적으로 덮어씀 */
+.pw-diff-pane .hljs-ln tr {
+  border: none;
+  background-color: transparent;
+}
+.pw-diff-pane .hljs-ln td {
+  border: none;
+}
+
+.hljs-ln td { vertical-align: top; white-space: pre; }
+.hljs-ln-numbers {
+  width: 44px;
+  padding: 0 8px;
+  text-align: right;
+  color: #8B95A7;
+  background: #21252B;
+  border-right: 1px solid #181A1F;
+  user-select: none;
+}
+.hljs-ln-code { padding: 0 12px; color: #E5E7EB; }
+.hljs-ln-n::before { content: attr(data-line-number); }
+
+/* added */
+.pw-diff-line--added .hljs-ln-numbers { color: #98C379; background: rgba(152,195,121,.3); }
+.pw-diff-line--added .hljs-ln-code    { background: rgba(152,195,121,.1); }
+/* removed */
+.pw-diff-line--removed .hljs-ln-numbers { color: #E06C75; background: rgba(224,108,117,.3); }
+.pw-diff-line--removed .hljs-ln-code    { background: rgba(224,108,117,.1); }
+/* placeholder */
+.pw-diff-line--placeholder .hljs-ln-numbers,
+.pw-diff-line--placeholder .hljs-ln-code {
+  background: repeating-linear-gradient(45deg,#282C34,#282C34 4px,#2E3340 4px,#2E3340 8px);
+  color: #636D83;
+}
+
+/* no diff */
+.sdv-no-diff {
+  padding: 24px;
+  color: var(--gray-400);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ── version pill ── */
+.dc-version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-600);
+  background: var(--base-white);
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.dc-version-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary-red-500, #ef4444);
+}
+
+/* ── 반응형 ── */
+@media (max-width: 1100px) {
+  .dc-split { grid-template-columns: 1fr; }
+  .block--source-list { position: static; }
+  .diff-scroll { max-height: 70vh; }
+}
+@media (max-width: 760px) {
+  .pw-diff-view { grid-template-columns: 1fr; }
+  .sdv-page-content { padding: 16px; }
+}
+
+.diff-viewer .d2h-diff-table {
+  display: block;
+  min-width: 100%;
+  width: max-content;
+  overflow: visible;
+}
+
+.diff-viewer .d2h-diff-tbody {
+  display: block;
+  min-width: 100%;
+  width: max-content;
+}
+
+.diff-viewer .d2h-diff-table tr {
+  display: flex;
+  align-items: stretch;
+  min-width: 100%;
+  width: max-content;
+}
+
+.diff-viewer .d2h-diff-table td.d2h-code-side-linenumber {
+  flex: 0 0 30px;
+  box-sizing: border-box;
+  position: static;
+}
+
+.diff-viewer .d2h-diff-table td:not(.d2h-code-side-linenumber) {
+  flex: 1 0 auto;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.diff-viewer .d2h-code-side-line {
+  width: 100%;
+}
